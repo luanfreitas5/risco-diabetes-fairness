@@ -40,7 +40,7 @@ lock:  ## Atualiza o uv.lock (commite o resultado)
 update:  ## Atualiza todas as dependências e sincroniza
 	$(UV) lock --upgrade
 	$(UV) sync --all-groups --no-group profiling
-	
+
 export:  ## Exporta requirements.txt (para quem usa pip)
 	$(UV) export --no-hashes --frozen -o requirements.txt
 
