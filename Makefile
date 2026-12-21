@@ -5,7 +5,7 @@ RUN := $(UV) run python src/main.py    # 'src' vira raiz do path ao rodar o scri
 IMAGE := risco-diabetes-fairness
 
 .DEFAULT_GOAL := help
-.PHONY: help install install-app hooks pre-commit update-hooks update lock \
+.PHONY: help install install-app hooks pre-commit update-hooks update lock export \
 	lint format typecheck security quality smoke test check \
 	preprocess train evaluate audit pipeline reproduce app \
 	mlflow-ui docker-build docker-up docker-down \
@@ -40,6 +40,9 @@ lock:  ## Atualiza o uv.lock (commite o resultado)
 update:  ## Atualiza todas as dependências e sincroniza
 	$(UV) lock --upgrade
 	$(UV) sync --all-groups --no-group profiling
+	
+export:  ## Exporta requirements.txt (para quem usa pip)
+	$(UV) export --no-hashes --frozen -o requirements.txt
 
 # --- Qualidade --------------------------------------------------------------
 lint:  ## Lint + verificação de formatação (ruff)
