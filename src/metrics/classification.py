@@ -90,7 +90,7 @@ def compute_classification_metrics(
     y_pred = (y_proba_arr >= threshold).astype(int)
 
     return {
-        m.ROC_AUC: float(roc_auc_score(y_true_arr, y_proba_arr)),
+        m.ROC_AUC: float(roc_auc_score(y_true_arr, y_proba_arr)),  # pyright: ignore[reportArgumentType]
         m.PR_AUC: float(average_precision_score(y_true_arr, y_proba_arr)),
         m.RECALL: float(recall_score(y_true_arr, y_pred, zero_division=_ZERO_DIVISION)),
         m.PRECISION: float(precision_score(y_true_arr, y_pred, zero_division=_ZERO_DIVISION)),

@@ -63,7 +63,7 @@ def _build_estimator(name: ModelName, seed: int) -> tuple[object, bool]:
     params = get_settings().model
     if name == "logistic":
         estimator = LogisticRegression(
-            C=params.logistic.C,
+            C=params.logistic.C,  # pyright: ignore[reportArgumentType]
             max_iter=params.logistic.max_iter,
             class_weight=params.logistic.class_weight,
             solver=params.logistic.solver,

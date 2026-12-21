@@ -65,7 +65,10 @@ def compute_calibration_curve(
     y_true_arr = np.asarray(y_true)
     y_proba_arr = np.asarray(y_proba)
     prob_true, prob_pred = calibration_curve(
-        y_true_arr, y_proba_arr, n_bins=n_bins, strategy="quantile"
+        y_true_arr,
+        y_proba_arr,
+        n_bins=n_bins,  # pyright: ignore[reportArgumentType]  # stub do sklearn incorreto
+        strategy="quantile",
     )
     brier = float(brier_score_loss(y_true_arr, y_proba_arr))
     return CalibrationResult(prob_true=prob_true, prob_pred=prob_pred, brier_score=brier)
